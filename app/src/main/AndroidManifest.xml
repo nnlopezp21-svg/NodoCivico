@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- INTERNET -->
+    <uses-permission
+        android:name="android.permission.INTERNET"/>
+
+    <!-- NETWORK -->
+    <uses-permission
+        android:name=
+            "android.permission.ACCESS_NETWORK_STATE"/>
+
+    <!-- BOOT -->
+    <uses-permission
+        android:name=
+            "android.permission.RECEIVE_BOOT_COMPLETED"/>
 
     <application
         android:allowBackup="true"
@@ -11,15 +26,63 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.NodoCivico">
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
+            <intent-filter>
+
+                <action
+                    android:name=
+                        "android.intent.action.MAIN"/>
+
+                <category
+                    android:name=
+                        "android.intent.category.LAUNCHER"/>
+
             </intent-filter>
+
         </activity>
+
+        <!-- Connectivity -->
+        <receiver
+            android:name=
+                ".receivers.ConnectivityReceiver"
+            android:exported="true">
+
+            <intent-filter>
+
+                <action
+                    android:name=
+                        "android.net.conn.CONNECTIVITY_CHANGE"/>
+
+            </intent-filter>
+
+        </receiver>
+
+        <!-- Boot -->
+        <receiver
+            android:name=
+                ".receivers.BootReceiver"
+            android:exported="true">
+
+            <intent-filter>
+
+                <action
+                    android:name=
+                        "android.intent.action.BOOT_COMPLETED"/>
+
+            </intent-filter>
+
+        </receiver>
+
+        <!-- Reminder -->
+        <receiver
+            android:name=
+                ".receivers.ReminderReceiver"
+            android:exported="false"/>
+
     </application>
 
 </manifest>

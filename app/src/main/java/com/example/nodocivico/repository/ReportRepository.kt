@@ -14,4 +14,12 @@ class ReportRepository(
     suspend fun getAllReports(): List<Report> {
         return reportDao.getAllReports()
     }
+
+    suspend fun updateReport(report: Report) {
+        reportDao.updateReport(report)
+    }
+
+    suspend fun deleteReport(report: Report) {
+        reportDao.deleteReport(report)
+    }
 }

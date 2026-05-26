@@ -1,0 +1,4 @@
+package com.example.nodocivico.network
+
+class ApiService {
+}
